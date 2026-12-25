@@ -2,7 +2,7 @@
 
 **从双厂商定价到供应链金融** · 多智能体强化学习课程研究 · 中文在线附录与复现资料
 
-[在线附录 PDF（10 页）](appendix/Online_Appendix.pdf) · [下载 v1.0.0 复现包](https://github.com/Young20050706/marl-economic-equilibrium/archive/refs/tags/v1.0.0.zip) · [数据与统计口径](data/README.md) · [从头训练](training/README.md)
+[在线附录 PDF（10 页）](appendix/Online_Appendix.pdf) · [下载 v1.0.1 复现包](https://github.com/Young20050706/marl-economic-equilibrium/archive/refs/tags/v1.0.1.zip) · [数据与统计口径](data/README.md) · [从头训练](training/README.md)
 
 各自追求收益的算法能否维持高价、分担赊账业务，或者共同维持一条供应链？本项目从有理论基准的双厂商市场出发，分别检查市场结果、策略稳定性和企业单方改变策略的获利空间。所有数据均来自模拟。
 
@@ -24,7 +24,7 @@ python replication/verify.py
 
 脚本先核对 [文件摘要](SHA256SUMS)，再读取 CSV、重算均值和配对差、检查分母，并将结果与实验汇总对照。最后显示 `All numeric checks passed.`。加上 `--json estimates.json` 可保存主要估计。复核使用已冻结策略的评估记录，完整训练的范围和硬件要求另见[训练说明](training/README.md)。
 
-重画全部七张附录图需要 NumPy 和 Matplotlib。脚本默认写入 `generated/`，保留发布时的原图。
+重画七张附录图需要 NumPy、Matplotlib 和系统中文字体。发布版图表使用楷体 GB2312 和 Arial。绘图脚本会查找已安装的替代字体，也可以用环境变量 `MARL_CJK_FONT` 指定本机中文字体文件。字体或库版本变化可能改变字形与排版。脚本默认写入 `generated/`，保留发布时的原图。
 
 ```bash
 python -m pip install -r requirements.txt
@@ -51,8 +51,8 @@ python replication/figures.py
 
 ## 文件和引用
 
-- [附录源文件](appendix/main.tex)使用 XeLaTeX。在 `appendix/` 下连续执行两次 `xelatex -no-shell-escape -jobname=Online_Appendix main.tex`。模板采用单栏学术排版，依赖 TeX Live 的 ctex 与 Fandol 字体。
+- [附录源文件](appendix/main.tex)使用 XeLaTeX。在 `appendix/` 下连续执行两次 `xelatex -no-shell-escape -jobname=Online_Appendix main.tex`。发布版使用 NeurIPS 2026 的单栏标题格式。编译时会优先读取本地的 `neurips_2026.sty` 与 `KaiTi_GB2312.ttf`，缺少它们时可用 TeX Live、ctex 和 Fandol 字体生成相同结构的附录。
 - [数据说明](data/README.md)解释每张表的观察单位、样本划分和区间来源。完整的向量图与 PNG 在 [figures](figures/)。
-- 建议引用固定版本 [Young20050706 · marl-economic-equilibrium · v1.0.0](https://github.com/Young20050706/marl-economic-equilibrium/tree/v1.0.0)，并注明所用附录编号。
+- 建议引用固定版本 [Young20050706 · marl-economic-equilibrium · v1.0.1](https://github.com/Young20050706/marl-economic-equilibrium/tree/v1.0.1)，并注明所用附录编号。
 - 定价基准依据 Calvano, Calzolari, Denicolò & Pastorello (2020), [Artificial Intelligence, Algorithmic Pricing, and Collusion](https://doi.org/10.1257/aer.20190623)。这里提供本项目独立模拟的记录。MAPPO 方法参考 Yu et al. (2022), [The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games](https://proceedings.neurips.cc/paper_files/paper/2022/hash/9c1535a02f0ce079433344e14d910597-Abstract-Datasets_and_Benchmarks.html)，本项目按各参与者自身收益训练。
 - OpenAI Codex 辅助编程、实验分析、核验与排版。第三方依赖由各自的项目分发。
