@@ -1,0 +1,26 @@
+{
+  "market": {
+    "price_mean": 24.0, "price_variance": 1.3333333333333333,
+    "initial_cash": [8.0, 6.0, 6.0, 4.0], "fixed_assets": [12.0, 0.0, 0.0, 0.0],
+    "unit_cost": [4.0, 2.0, 2.0, 2.0], "assembly_capacity": 2.0,
+    "stock_values": [4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0],
+    "trade_terms": [1, 2, 3], "history_window": 4,
+    "price_caps": [16.0, 16.0, 8.0, 8.0], "max_early_discount": 0.10,
+    "bank_principal_cap": 16.0, "max_contract_rate": 0.08, "funding_cost": 0.005,
+    "collateral_cash": 1.0, "collateral_inventory": 0.5, "collateral_receivables": 0.5,
+    "collateral_fixed": 0.5, "payables_deduction": 0.5,
+    "inventory_recovery": 0.5, "fixed_recovery": 0.5, "next_receivables_reserve_credit": 0.5,
+    "rule_prices": [8.0, 8.0, 4.0, 4.0], "rule_down_payment": 0.5,
+    "rule_rate": 0.03, "rule_target": 1.0, "rule_payout": 0.8, "rule_term": 1
+  },
+  "training": {
+    "seed": 42, "device": "cuda", "parallel_markets": 96, "rollout_periods": 32, "hidden": 64,
+    "discount": 0.98, "gae_lambda": 0.95, "clip_ratio": 0.15,
+    "actor_lr": 0.00015, "critic_lr": 0.0005, "epochs": 3, "minibatches": 4,
+    "grad_norm": 0.7, "reward_scales": [0.5, 4.0, 2.0, 2.0, 4.0],
+    "continuous_std": 0.24, "initial_term_logits": [0.7, 0.0, -0.2],
+    "target_minutes": 80, "pilot_updates": 4, "checkpoint_minutes": 5,
+    "finalize_time": "2026-11-27T21:45:00+08:00", "hard_stop": "2026-11-27T21:50:00+08:00"
+  },
+  "evaluation": {"price_seed": 2026112701, "policy_seed": 2026112702, "paths": 128, "periods": 64}
+}

@@ -1,0 +1,281 @@
+% !TeX program = xelatex
+% Compile twice inside appendix/ with XeLaTeX. No external style file is required.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,xcolor,fancyhdr}
+\usepackage[letterpaper,textwidth=5.72in,textheight=8.96in,headheight=21pt,headsep=15pt,footskip=26pt]{geometry}
+\usepackage[unicode,colorlinks=true,bookmarksnumbered=false]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{152F45}
+\definecolor{sea}{HTML}{006F6D}
+\definecolor{slate}{HTML}{455E72}
+\definecolor{rule}{HTML}{BCCCD1}
+\definecolor{rust}{HTML}{A4411D}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={多智能体强化学习能否学出经济均衡？——从双厂商定价到供应链金融（在线附录）},pdfauthor={Young20050706}}
+\graphicspath{{../figures/}}
+\newcommand{\repo}{https://github.com/Young20050706/marl-economic-equilibrium}
+\newcommand{\projectlink}{\href{\repo}{\texttt{Young20050706/marl-economic-equilibrium}}}
+\newcommand{\file}[1]{\href{\repo/blob/v1.0.0/data/#1.csv}{\texttt{\detokenize{#1}.csv}}}
+\newcommand{\jump}[2]{\hyperlink{#1}{#2}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{.25pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .45pt\hfill}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}\bfseries MARKETS AND LEARNING\quad\textcolor{sea}{/}\quad ONLINE APPENDIX}
+\fancyhead[R]{\small\color{slate}多智能体学习与经济均衡}
+\fancyfoot[L]{\footnotesize\color{slate}\jump{contents}{返回索引}\quad\textcolor{rule}{|}\quad \href{\repo/tree/v1.0.0}{GitHub\enspace v1.0.0}}
+\fancyfoot[R]{\sffamily\footnotesize\color{ink}\thepage\quad/\quad10}
+\newcommand{\start}[3]{\clearpage\hypertarget{#1}{}\bookmark[dest=#1,level=0]{#1  #2}%
+{\color{sea}\sffamily\bfseries #1\quad\textcolor{rule}{/}\quad #3}\par
+{\fontsize{16.5}{22}\selectfont\bfseries\color{ink}#2\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\color{ink}\large\bfseries #1}\par\nobreak}
+\newcommand{\capn}[2]{\par\vspace{2pt}{\small\textcolor{sea}{\bfseries #1}\quad #2\par}\nobreak}
+\newcommand{\note}[1]{{\small\color{slate}#1\par}}
+\newcommand{\where}[1]{\par\vfill{\color{rule}\hrule height .45pt}\vspace{5pt}%
+{\small\color{slate}\textbf{复核数据}\enspace #1\par}}
+\newcommand{\plot}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\hdr}[1]{\textbf{\color{ink}#1}}
+\newenvironment{tbl}[1]{\par\begingroup\small\centering\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}{\bottomrule\end{tabular*}\par\endgroup}
+\newcommand{\D}{\Delta}
+\raggedbottom\linespread{1.19}
+\begin{document}
+\color{ink}
+\hypertarget{contents}{}\bookmark[dest=contents,level=0]{在线附录与复核索引}
+{\sffamily\bfseries\color{sea}ONLINE APPENDIX\quad / \quad 在线附录}\par\vspace{5pt}
+{\fontsize{19}{25}\selectfont\bfseries 多智能体强化学习能否学出经济均衡？\par}
+{\fontsize{14}{20}\selectfont\bfseries 从双厂商定价到供应链金融\par}
+\vspace{5pt}{\color{ink}\hrule height 1.1pt}\vspace{4pt}
+在双厂商市场中，几乎每期都恰好有一家店提供赊账，但面对很少遇到的市场状态，两家的决策规则仍可能变化。即使策略通过了稳定性检验，企业也可能找到更赚钱的做法。本文分别检验市场行为、策略变化和单方获利空间。
+\sub{按研究问题查阅}
+\begin{tbl}{lll}
+编号 & 研究问题 & 主要证据\\ \midrule
+\jump{A1}{A1\quad 定价基准} & 单次降价受损后，长期改策还有利吗？ & 复现与四算法对照\\
+\jump{A2}{A2\quad 记忆长度} & 增加历史信息能提高利润吗？ & 固定参数与重新选参\\
+\jump{A3}{A3\quad 开局历史} & 早期报价会影响几百期后的价格吗？ & 配对路径与随机扰动\\ \midrule
+\jump{B1}{B1\quad 赊账选择} & 开放赊账如何影响销量、售价与利润？ & 同一客群下的对照\\
+\jump{B2}{B2\quad 重复分工} & 固定分工和轮流赊账有何区别？ & 逐种子行为与偏离\\
+\jump{B3}{B3\quad 资金成本} & 两种分工都可行时，哪家店赊账？ & 资金条件互换\\ \midrule
+\jump{C1}{C1\quad 预热与奖励} & 学会交易能否保证持续经营？ & 配对训练与长期测试\\
+\jump{C2}{C2\quad 协调困境} & 单家改变规则和共同改变有何不同？ & 两组收益矩阵\\
+\jump{C3}{C3\quad 退出与资源} & 竞争对手退出后，谁来补足产量？ & 即时冲击与开局对照\\
+\end{tbl}
+\sub{怎样复核}
+\textbf{先看数据。} 每页底部列出对应的公开数据。金额以模拟市场中的元计。除另有说明，先在训练种子内汇总，再对各独立训练种子等权平均。多条模拟路径只能降低给定策略的评估误差。
+
+\textbf{再看估计范围。} A、B 的主要结果来自留出训练种子，B3 的资金网格属于筛选样本。C 的六个训练种子用于探索，区间较宽。所有结果只描述相应仿真环境。
+
+\sub{在普通电脑上核验}
+先从仓库下载 v1.0.0 并解压，在仓库根目录执行以下命令。第一条只使用 Python 标准库，核对文件与数字。第二条需要 NumPy 和 Matplotlib，按图号生成七张图。
+\begin{tbl}{ll}
+核对数据与收益 & \texttt{python replication/verify.py}\\
+重画附录图表 & \texttt{python replication/figures.py}\\
+\end{tbl}
+原模型权重不属于快速核验的输入。未提供逐路径输入的区间沿用原实验汇总值。
+\vfill
+{\color{rule}\hrule height .45pt}\vspace{6pt}
+\projectlink\par
+\note{版本 1.0.0\quad 所有数据均来自模拟。使用 OpenAI Codex 辅助编程、核对数据与编排附录。}
+
+\start{A1}{单次降价受损后，长期改策仍可能获利}{定价基准与单方偏离}
+两家厂商同时报价。产品质量为 $a$，单位成本为 1，消费者可以不买。设 $u_i=\exp[(a-p_i)/\mu]$，则需求为 $q_i=u_i/(1+u_i+u_j)$，单厂每期利润为 $\pi_i=(p_i-1)q_i$。以单期纳什和联合最优下的单厂利润定义
+\[
+ \D=\frac{\bar\pi-\pi^{N}}{\pi^{J}-\pi^{N}} .
+\]
+$\D$ 衡量两种基准之间的利润差实现了多少。它可以为负，也不直接衡量偏离激励。
+\sub{原文基准与扩展市场}
+按 Calvano 等（2020）的基准设定，$a=2$、$\mu=0.25$、$\gamma=0.95$。Q-learning 在 15 档中报价，学习率 0.15，探索率为 $\exp(-4\times 10^{-6}t)$。所有状态的首选动作连续 10 万期不变时停止。
+\begin{tbl}{lrrrrr}
+& 同价恒定 & 异价恒定 & 两期循环 & 更长循环 & 平均 $\D$\\ \midrule
+原文 & 27.7\% & 36.6\% & 23.8\% & 11.9\% & 84.9\%\\
+独立复现（1,000 场）& 29.2\% & 34.3\% & 25.0\% & 11.5\% & 85.1\%\\
+\end{tbl}
+扩展市场改用 $a=2.10$、$\mu=0.26$，连续单期纳什价与联合最优价分别为 1.49674 和 2.00612 元。每次训练 768 万期，报价范围 $[1.40,2.10]$。两种表格法使用 15 档，Dyna-Q 每期另作 5 次模拟更新。两种神经策略连续报价。动作空间也随算法改变。
+\capn{表 A1}{独立复验中的定价和偏离收益。单期只看当期利润，重复市场观察上期双方报价。}
+\begin{tbl}{lrrrrrr}
+算法 & 单期均价 & 重复均价 & 重复 $\D$ & 降价当期 & 256 期合计 & 长期改策\\ \midrule
+Q-learning & 1.5617 & 1.7997 & 77.9\% & +0.03082 & $-0.04741$ & 0.03935\\
+Dyna-Q & 1.5137 & 1.7479 & 65.6\% & +0.02324 & $-0.14552$ & 0.06138\\
+REINFORCE & 1.4963 & 1.5306 & 7.7\% & +0.00360 & +0.00200 & 0.00363\\
+MAPPO & 1.4970 & 1.5354 & 12.1\% & +0.00051 & $-0.00043$ & 0.00004\\
+\end{tbl}
+\note{每种表格法的单期、重复复验分别有 128、32 个种子。每种神经算法在两个市场各用 12 个种子。重复市场按表中算法顺序，入选学习率分别为 0.05、0.15、0.00015 和 0.00015。优先按稳定性和单方获利空间选参，$\D$ 不用于排名。}
+\sub{两种偏离回答不同问题}
+单次干预只保留实际发生降价的路径，下一期恢复原策略。Dyna-Q 的对手次期平均少报 0.20026 元，降价方 256 期累计折现利润反而下降 0.14552 元。
+
+长期改策允许一方每期重新决策，对手按原规则回应。末列取双方较大的折现增益乘 $1-\gamma$，单位为元/期。连续策略用数值近似。有限的降价试验无法排除其他有利偏离。
+\where{\file{A/benchmark}\quad \file{A/pricing}\par
+\href{https://doi.org/10.1257/aer.20190623}{Calvano et al. (2020). Artificial Intelligence, Algorithmic Pricing, and Collusion. AER.}}
+
+\start{A2}{增加可见历史，利润增益并不总是提高}{纯定价市场的记忆实验}
+企业直接观察最近 $K$ 期双方报价，或用 LSTM 处理历史。每个设定从头训练。先锁定学习率和探索参数，仅改变记忆结构，再允许每种结构重新选参。两组复验共用种子，参数相同时复用同一训练记录。
+\capn{图 A2}{固定参数下的单个训练种子与均值，以及重新选参后的均值}
+\plot{A2}
+\note{纵轴为标准化利润增益。青色点为 12 个复验种子，深色横线为等权均值。橙色菱形为重新选参后的均值。右图两组标记重合，因 MAPPO 在该市场选中了相同配置。}
+\sub{长记忆的作用取决于算法和参数}
+\begin{tbl}{lrrrrr}
+纯定价市场 & K1 & K2 & K4 & K8 & LSTM\\ \midrule
+REINFORCE，固定 & 7.1\% & 12.2\% & 20.2\% & 47.2\% & $-6.2\%$\\
+REINFORCE，重选 & 15.3\% & 18.6\% & 23.5\% & 18.7\% & $-0.9\%$\\
+MAPPO，固定与重选 & 12.3\% & 19.0\% & 7.9\% & 18.1\% & 0.7\%\\
+\end{tbl}
+固定参数下，观察窗口从一期延长到八期。REINFORCE 的 $\D$ 提高 40.0 个百分点，配对 95\% 区间为 $[38.7,41.6]$。MAPPO 提高 5.8 个百分点，区间为 $[4.3,7.2]$。两种算法各有 12 对种子，逐对差值均为正。
+
+但 MAPPO 从两期改为四期时，平均增益反而下降。允许 REINFORCE 重选参数后，八期结果也明显改变。筛选标准优先考虑策略稳定性和单方改策空间。用最高利润评价选参优劣，会改变实验要回答的问题。
+\sub{如何理解不确定性}
+按训练种子配对重抽样 10,000 次，报告差值分布的 2.5\% 和 97.5\% 分位数。区间逐项计算。不同记忆结构同时改变了表示和学习难度，LSTM 的表现只能说明这组训练设置下的结果。
+\where{\file{A/memory}\quad \file{A/memory_intervals}\par
+\texttt{market=price} 为本页样本。含赊账的记忆实验在同表中另标 \texttt{credit}。}
+
+\start{A3}{最后一期报价相同，市场仍走向两种价格}{纯定价市场的历史干预}
+在固定训练参数的 MAPPO 实验中，八期窗口的平均报价为 1.5934 元。把每条回放路径分别展开，绝大多数长期报价接近竞争价，另一部分则接近联合最优价。均价掩盖了这一差异。
+\capn{图 A3}{指定开局下的长期报价与随机开局下的路径分布}
+\plot{A3}
+\note{左图在同一模型和后续随机数下比较两种开局。右图只使用八期模型的随机开局，纵轴为相应价格区间内的路径占比。虚线为事后选取的描述性分界 1.75 元。}
+\sub{只改早七期历史}
+让两家在最后一期都报 1.75 元，早七期都报 1.50 元或都报 2.00 元，之后恢复自由定价。冻结策略，使用相同的未来随机数。先运行 256 期，再对接下来的 512 期内双方报价取平均。
+\begin{tbl}{lrrrr}
+窗口 & 低价开局均价 & 高价开局均价 & 两组差值 & 随机开局高价占比\\ \midrule
+一期 & 1.5361 & 1.5361 & 0.0000 & 0.00\%\\
+八期 & 1.4854 & 1.9999 & 0.5145 & 20.98\%\\
+\end{tbl}
+每组 12 个种子，每个种子 512 条路径。八期模型的 6,144 条随机开局路径中，1,289 条平均报价超过 1.75 元。指定高低开局的对照是观察到两组路径后追加的诊断，未用于选参。
+\sub{历史和随机扰动的作用有多大？}
+另把同一批随机开局的早七期历史在路径间循环置换，保留最后一期和后续随机数。八期模型有 \textbf{31.62\%} 的路径跨过价格分界。保留完整开局、只置换未来随机数时，跨组比例为 \textbf{0.26\%}。
+
+到测量期，最初的七期记录早已离开窗口，但它们影响了新报价，新报价又进入下一期历史。该对照说明价格存在持续的历史依赖，高价路径的均衡性质仍需另行检验。
+\where{\file{A/opening_paths}\quad \file{A/opening_seeds}\par
+路径表中 \texttt{cold\_low}、\texttt{cold\_high} 为指定开局，\texttt{base} 为随机开局。}
+
+\start{B1}{开放赊账后，购买率提高，价格反应各异}{两类顾客与企业分工}
+市场中 80\% 的潜在顾客可以现付，20\% 只能在下一期付款。每家店同时决定唯一售价 $p_i$ 和是否开通赊账 $d_i\in\{0,1\}$。开通费每期 0.05 元，赊款下一期全额收回，收款现值系数为 0.95。
+\sub{谁愿意支付开通费？}
+令 $u_i=\exp[(2.10-p_i)/0.26]$。分别按全部潜在顾客计算现付销量 $q_i^C$ 和赊购销量 $q_i^D$，两类顾客都可放弃购买。
+\[
+ q_i^C=\frac{0.8u_i}{1+u_i+u_j},\qquad
+ q_i^D=\frac{0.2d_i u_i}{1+d_i u_i+d_j u_j}.
+\]
+\[
+ \pi_i=(p_i-1)q_i^C+(0.95p_i-1)q_i^D-0.05d_i .
+\]
+对四组开通决策分别求定价最优回应，再允许一家店同时改价和改变开通决策。两家都不开通时，一家单独改变策略最多可多赚约 0.03363 元。两家都开通时，一家退出赊账并改价可多赚约 0.00903 元。只开一家时，这两种单方改善机会消失。
+\capn{表 B1a}{单期纯策略均衡中的两种角色，两家企业可以互换}
+\begin{tbl}{lrrrr}
+报价方式 & 赊账店价格 & 现款店价格 & 赊账店利润 & 现款店利润\\ \midrule
+15 档 & 1.6000 & 1.5500 & 0.24428 & 0.22615\\
+连续 & 1.6050 & 1.5450 & 0.24229 & 0.22800\\
+\end{tbl}
+连续报价下还有对称混合均衡。每家独立地以 80.82\% 的概率开通，开通时报 1.5292 元，未开通时报 1.5093 元。两项最优期望利润同为 0.19943 元。
+\sub{保留同一批顾客，将赊账开关交给企业}
+禁赊对照仍然保留只能赊购的顾客，他们在禁赊时无法购买。两组按相同种子从头学习。下表采用重复市场入选配置，购买率分母为全部潜在顾客。每期参与者根据上期的价格和赊账选择行动。
+\capn{表 B1b}{开放相对禁赊的变化，利润含开通费和延期收款成本}
+\begin{tbl}{lrrrr}
+算法 & 种子数 & 均价差（元） & 购买率差（百分点）& 单厂利润差（元/期）\\ \midrule
+Q-learning & 32 & $-0.0226$ & +17.18 & +0.0097\\
+Dyna-Q & 32 & +0.0191 & +12.08 & +0.0195\\
+REINFORCE & 12 & +0.0386 & +17.29 & +0.0164\\
+MAPPO & 12 & +0.0670 & +16.29 & +0.0421\\
+\end{tbl}
+四种算法下单厂平均利润均提高。Q-learning 的均价同时下降，新增顾客带来的销量足以抵消价格下降。均价是两家店的平均报价，实际成交价还受各店销量权重影响。
+\where{\file{B/competition}\quad \href{\repo/blob/v1.0.0/training/credit/theory.json}{\texttt{training/credit/theory.json}}}
+
+\start{B2}{相同的单店开通率，可以来自两种分工}{重复市场的策略诊断}
+在可赊账的重复市场中，MAPPO 平均有 99.97\% 的时期恰好一家店开通。单看两店平均开通率，无法区分固定由一家提供服务和两家逐期交换角色。
+\capn{图 B2}{每行代表一次独立训练。左侧为赊账店及稳定性检验，右侧为单方改策增益}
+\plot{B2}
+\note{左图字母给出每个种子首条回放的前八期。实心点表示通过，空心点表示未通过。右图单位为元/期，允许一家企业重新决定价格与赊账，取两家中较大的每期等价增益。}
+\sub{同样是恰好一家赊账，利润分配有何差别？}
+每个种子回放 512 条路径。经过 256 期预热后测量 512 期。若至少 95\% 的时期由同一家单独赊账，记为固定分工。若至少 95\% 的相邻期由两家交替单独赊账，记为逐期轮换。
+\begin{tbl}{lrrrr}
+模式 & 训练次数 & 单厂利润绝对差 & 样本状态通过 & 预设网格通过\\ \midrule
+固定分工 & 7 & 0.01412 元/期 & 5/7 & 0/7\\
+逐期轮换 & 5 & 0.00139 元/期 & 5/5 & 3/5\\
+\end{tbl}
+先求每个种子中两家平均利润的绝对差，再按组内种子等权平均。模式由训练结果划分，这个差距只能描述两组的利润分配。
+\sub{在怎样的状态上通过了稳定性检验？}
+对最后 34 个快照输入相同历史，检查赊账概率和条件报价分位数的最大变化，容差各为 1 个百分点和 0.01 元。只检查回放末端实际到达的 1,024 个状态样本时，10/12 通过。换成 $33^2$ 组价格与四种赊账组合构成的预设网格时，3/12 通过。
+
+种子 9105 和 9110 都轮流赊账，也都通过网格检验，但测得的单方改策收益分别约为 0.00729 和 0.00008 元/期。有限状态上的稳定性和企业改变策略的激励需要分别检验。
+\where{\file{B/coordination}\quad \file{B/competition}\quad MAPPO 第 28 组，种子 9101--9112。}
+
+\start{B3}{两种分工都可行时，低资金成本店更常赊账}{资金条件与单期均衡选择}
+设 $\rho_i$ 是店 $i$ 未来每收回 1 元货款折算到今天的价值。系数越高，延期收款的资金成本越低。保持赊购需求占比 20\%、每店开通费 0.05 元，将两店的系数分别从 0.80 变到 1.00，步长 0.02。
+\capn{图 B3}{左图给出理论纯策略均衡，右图放大两种分工均可行的区域}
+\plot{B3}
+\note{横轴为 A 店现值系数，纵轴为 B 店。A、B 表示只有该店开通，AB 表示两种分工都可行，0 表示都不开通，短横线表示未找到纯策略解。右图数字为仅该店开通的概率（\%），等号表示资金条件相同。}
+\sub{分工方向和均衡匹配是两项检验}
+中央 36 个市场中，去掉两店资金条件相同的 6 个，剩下 30 个有方向的比较。对调 A、B 的条件另计一格。每格每种算法使用相同的 4 个筛选种子，训练记录共 $30\times2\times4=240$ 条。
+\begin{tbl}{lrrr}
+算法 & 低成本店开通概率较高 & 匹配纯策略均衡 & 策略稳定\\ \midrule
+REINFORCE & 120/120 & 112/120 & 120/120\\
+MAPPO & 120/120 & 120/120 & 107/120\\
+\end{tbl}
+方向检验要求 $(\rho_A-\rho_B)(b_A-b_B)>0$，其中 $b_i$ 为开通概率。匹配还要求开通概率和条件报价误差分别在 5 个百分点和 0.01 元以内。240 条记录共用种子和镜像市场，不能当作 240 个独立市场。
+\sub{改变账期的补充复验}
+在两店现值系数同为 0.95 的一期基准，MAPPO 平均开通率为 50.0\%，REINFORCE 为 80.1\%。延期增至四期时，每期折现系数仍为 0.95，两者平均开通率分别降至约 0 和 2.5\%。每个条件另用 12 个留出种子。此项复验与上面的资金网格分开统计。
+\where{\file{B/funding_grid}\quad \file{B/funding}\quad \file{B/validation}}
+
+\start{C1}{学会完成交易后，供应链能否持续生产？}{探索性实验：预热与奖励}
+原料厂 X 向两种零件厂 A、B 供货。每家零件厂用一件原料加工一件零件。成品厂 C 各取 A、B 一件装配成品，按外生价格出售。银行逐户授信，买方还可向卖方赊购。各方分散行动，训练时集中估值。
+\sub{从模仿规则到按自身收益学习}
+冷启动可能出现拿到原料的厂商没有接单、接单的厂商缺少原料的情形。先做 360 次全流程模仿，再用 780 次监督更新练习履约，最后全体联合练习，最多 4,000 次。正式训练撤掉示范。
+
+每类三家时，12 项决策的平均达标率从 43.2\% 提高到 96.4\%。同一批 6 个种子在 192 条留出路径上回放 128 期，后 64 期每家初始 C 的产量从每期 0.482 件提高到 0.582 件。这一短期结果与下图长期测试分开计算。
+\capn{图 C1}{左图为每类三家时的训练产量，右图为固定终点策略后的持续生产率}
+\plot{C1}
+\note{灰色为股东实收，绿色为扣息经营现金流。训练曲线按 100 轮分段，每段对 6 个种子等权平均。右图横轴是每类企业的家数，另有一家银行。}
+\sub{两种奖励下的退出激励}
+基准成品厂有现金 8 元、固定资产 12 元。开局清算时，股东立即收到 $8+12/2=14$ 元，含收回的本金。经营现金流奖励按经营实收扣采购、加工和实付利息计算，此时为零。
+
+从相同预热权重分支，分别训练 5,000 轮。每个种子测试 192 条路径，各 2,048 期。后 1,024 期中至少 512 期有成品，记为持续生产。每类三家时，持续路径从 307/1,152 增至 830/1,152，差 45.4 个百分点，原实验配对 95\% 区间为 $[2.7,79.3]$。
+
+每类一家时两组持续生产率均为零。企业数量改变时，贷款总上限和总资源也随之变化。跨规模差异不能单独归因于竞争程度。
+\where{\file{C/paired_warm}\quad \file{C/curves}\quad \file{C/rewards}\quad \file{C/reward_intervals}}
+
+\start{C2}{单家调整与共同调整，收益方向为何相反？}{探索性实验：协调困境}
+在每类三家、采用扣息经营现金流奖励的市场中，以第 5,000 轮策略为基准。银行始终沿用该轮策略，根据新状态调整授信。下表从一家成品厂的角度比较其他 11 家企业是否同时改变策略。
+\capn{表 C2}{单家成品厂 384 期折现扣息经营现金流，单位为元。固定其余企业的做法后，沿同一列比较本厂的两个选择。}
+\begin{tbl}{llrr}
+实验 & 本厂选择 & 其余 11 家维持 & 其余 11 家改变\\ \midrule
+调整一条规则 & 原策略 & 119.64 & 80.17\\
+& 零件每件少报 0.25 元 & \textbf{132.96} & \textbf{84.15}\\
+& 本厂改变的增益 & +13.32 & +3.98\\ \midrule
+换回整套策略 & 第 5,000 轮 & \textbf{118.15} & 362.55\\
+& 第 2,500 轮 & 9.40 & \textbf{461.56}\\
+& 本厂改变的增益 & $-108.74$ & +99.01\\
+\end{tbl}
+\note{折现因子 0.98。每个实验使用 6 个训练种子，各 96 条路径。实验内使用共同行情，两次实验之间另抽行情。先在每个种子中对三家 C 等权，再跨种子等权。差值按未舍入数据计算。}
+\capn{图 C2}{相对全部维持原策略时的单厂收益变化，按企业类型等权汇总}
+\plot{C2}
+\note{绿色为仅本厂改，橙色为 12 家一起改。左图中 X 无库存时拒接预计回款现值低于 2 元的订单，A 拒接单价低于 3.80 元的订单，B 和 C 对正采购量分别压价 0.10 元与 0.25 元。}
+\sub{局部获利与协调困难}
+成品厂单独压价平均多得 13.32 元，所有企业一起执行各自规则时，单厂反而少得 35.49 元。其余企业都改变后，本厂跟进多得 3.98 元，原实验配对 95\% 区间为 $[-5.95,14.00]$。局部规则曾经筛选，不能据此判定严格的囚徒困境。
+
+若仅本厂换回早期策略，单厂少得 108.74 元。若所有企业一起换回，单厂多得 343.42 元。早期交易安排依赖伙伴配合。实验只比较指定的两组策略，尚未求得全局最佳回应。
+\where{\file{C/coordination}\quad \file{C/coordination_intervals}\par
+\file{C/coordination_effects}\quad 区间取自原回放，未附逐路径抽样记录。}
+
+\start{C3}{一家成品厂退出后，剩下两家能补足产量吗？}{探索性实验：退出与初始资源}
+\textbf{中途退出。} 冻结第 2,500 轮策略，先经营 16 期，再复制市场账本和随机状态。一支照常经营，另一支让 C3 在第 17 期退出。C1、C2 不承接其资产。1,152 条路径中，冲击前仍有 1,054 条路径的 C3 在营。下表保留所有路径。
+\capn{图 C3}{左图为退出相对未退出的当期产量差。右图为三种开局下每家初始成品厂的平均利润。}
+\plot{C3}
+\note{左图各期分别估计，线段为原实验配对 95\% 区间。右图细线连接同一训练种子，绿色点为六个种子的均值，单位为元/百期。两幅图来自不同实验。}
+\begin{tbl}{lrr}
+冲击后期数 & 市场总产量差（件）& C1 与 C2 合计产量差（件）\\ \midrule
+第 1 期 & $-0.475\ [-1.051,-0.008]$ & $+0.549\ [0.155,1.098]$\\
+第 8 期 & $-0.469\ [-0.846,-0.154]$ & $+0.533\ [-0.065,1.296]$\\
+第 32 期 & $-1.001\ [-1.893,-0.385]$ & $+0.028\ [-0.390,0.488]$\\
+第 128 期 & $-0.895\ [-1.924,-0.213]$ & $+0.147\ [-0.275,0.535]$\\
+\end{tbl}
+退出首期，剩余两家增产，但市场总产量仍下降。在其余三个观测时点，剩余两家合计产量差的区间均包含零。
+\sub{开局就只有两家时，资源如何分配？}
+另一组实验从开局就改变 C 厂家数，冻结第 5,000 轮策略，统计第 1,025 至 2,048 期。三家各有 20 元资产时，单厂利润为 174.47 元/百期。两家各有 20 元时，均值为 183.55 元，但只有 2/6 个种子高于基准。两家各有 30 元时，均值为 421.41 元，5/6 个种子高于基准。
+
+两家各 30 元与各 20 元的单厂利润差为 237.86 元/百期，配对 95\% 区间为 $[-194.20,669.91]$。利润计为股东分配加权益变化，与 C2 的折现现金流口径不同。成品售价外生，初始资产、退出与供货条件共同影响结果。现有证据无法判定议价能力是否增强，也尚未证明供应链策略收敛至均衡。
+\where{\file{C/exit}\quad \file{C/exit_intervals}\quad \file{C/resources}\quad \file{C/resource_intervals}}
+\end{document}

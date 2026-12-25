@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.npz
+*.pt
+*.pth
+*.log
+*.aux
+*.out
+*.synctex.gz
+runs/
+generated/
+estimates.json
+.env
+.DS_Store
+training/funding/publication/
